@@ -1,57 +1,71 @@
 package Cuatrovientos.DAM.Psp.EntregaConcurrencia;
 
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class Taquilla implements Runnable {
 	
 	private int id;
-	private int tickesDisponibles;
-	private static long TIEMPOMINIMOVENDERENTRADA = 20000;
-	private static long TIEMPOMAXIMOVENDERENTRADA = 30000;
-	private boolean ticketsAgotados = false;
-	private int clientesSinEntrada;
-	private int clientesVerPelicula;
+	private AtomicInteger tickesDisponibles;
+	
 	private Cola colaClientes;
-	private boolean peliculaEmpezada = false;
-	private long tiempoInicio = System.currentTimeMillis();
+
+	
+	private static long TIEMPO_MIN_VENTA = 20000;
+	private static long TIEMPO_MAX_VENTA = 30000;
+	private long tiempoCierre;
+
+	private int entradasVendidas = 0;
 	
 	
-	public Taquilla(int id, int ticketsDisponibles, Cola c) {
+	public Taquilla(int id, AtomicInteger ticketsDisponibles, Cola c, long tiempoDuracionSimulacion) {
 		this.id = id;
 		this.tickesDisponibles = ticketsDisponibles;
 		colaClientes = c;
+		tiempoCierre = System.currentTimeMillis() + tiempoDuracionSimulacion;
 	}
 	
-	private void atenderCliente() {
-		colaClientes.sacarPrimeroEnCola();
-		clientesVerPelicula++;
-		tickesDisponibles--;
-	}
+
 	
 	@Override
 	public void run() {
-		while(!ticketsAgotados || !peliculaEmpezada) {
-			if (tickesDisponibles == 0) {
-				ticketsAgotados = true;
-				break;
-			}
+		while(tickesDisponibles.get() > 0 && System.currentTimeMillis() < tiempoCierre) {
 			
-			if ((System.currentTimeMillis() - tiempoInicio) == 180000) {
-				peliculaEmpezada = true;
-				break;
-			}
+			Cliente cliente = colaClientes.sacarPrimeroEnCola();
 			
-			atenderCliente();
-			try {
-				Thread.sleep(ThreadLocalRandom.current().nextLong(TIEMPOMINIMOVENDERENTRADA,TIEMPOMAXIMOVENDERENTRADA + 1));
-			} catch (InterruptedException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
+			if (cliente != null) {
+				int entradaActual = tickesDisponibles.decrementAndGet();
+				if (entradaActual > 0) {
+					procesarVenta(cliente);
+				}else {
+					System.out.println("Taquilla " + id + ": Se acabaron las entradas justo ahora.");
+                    break;
+				}
 			}
+
 			
 		}
-				
-		
+		System.out.println("Taquilla " + id + " cerrando. Ventas totales: " + entradasVendidas);
+	}
+
+
+
+	private void procesarVenta(Cliente c) {
+		try {
+			long tiempoVenta = ThreadLocalRandom.current().nextLong(TIEMPO_MIN_VENTA , TIEMPO_MAX_VENTA + 1);
+			Thread.sleep(tiempoVenta);
+			c.setTieneEntrada(true);
+			entradasVendidas++;
+			System.out.println("Taquilla " + id + " vendió entrada a Cliente " + c.getId() + 
+                    " (Quedan: " + tickesDisponibles.get() + ")");
+			
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+		}
+	}
+	
+	public int getEntradasVendidas() {
+		return entradasVendidas;
 	}
 
 }
