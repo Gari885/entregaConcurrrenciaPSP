@@ -1,0 +1,46 @@
+package Cuatrovientos.DAM.Psp.EntregaConcurrencia;
+
+import java.util.concurrent.ThreadLocalRandom;
+
+public class Taquilla implements Runnable {
+	
+	private int id;
+	private int tickesDisponibles;
+	private static long TIEMPOMINIMOVENDERENTRADA = 20000;
+	private static long TIEMPOMAXIMOVENDERENTRADA = 30000;
+	private boolean ticketsAgotados = false;
+	private int clientesSinEntrada;
+	private int clientesVerPelicula;
+	private Cola colaClientes;
+	private boolean peliculaEmpezada = false;
+	private long tiempoInicio = System.currentTimeMillis();
+	
+	
+	public Taquilla(int id, int ticketsDisponibles, Cola c) {
+		this.id = id;
+		this.tickesDisponibles = ticketsDisponibles;
+		colaClientes = c;
+	}
+	
+	public void atenderCliente() {
+		
+	}
+	
+	@Override
+	public void run() {
+		while(!ticketsAgotados || !peliculaEmpezada) {
+			if (tickesDisponibles == 0) {
+				ticketsAgotados = true;
+			}
+			
+			if ((System.currentTimeMillis() - tiempoInicio) == 180000) {
+				peliculaEmpezada = true;
+			}
+			
+			atenderCliente();
+			Thread.sleep(ThreadLocalRandom.current().nextLong(TIEMPOMINIMOVENDERENTRADA,TIEMPOMAXIMOVENDERENTRADA + 1);
+			
+		}
+	}
+
+}

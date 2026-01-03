@@ -9,6 +9,10 @@ public class Cola {
 	public Cola () {
 	}
 	
+	public int tamañoCola() {
+		return clientes.size();
+	}
+	
 	public synchronized void anyadirACola(Cliente c) {
 		clientes.add(c);
 		notifyAll();
@@ -26,5 +30,9 @@ public class Cola {
         Cliente devolver = clientes.get(0);
         clientes.remove(0);
         return devolver;
+	}
+	
+	public void sacarEstadisticas() {
+		
 	}
 }

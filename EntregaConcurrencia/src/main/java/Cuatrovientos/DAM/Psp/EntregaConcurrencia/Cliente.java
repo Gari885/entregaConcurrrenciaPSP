@@ -13,7 +13,7 @@ public class Cliente {
 	}
 	
 	public boolean getTieneEntrada() {
-		return this.getTieneEntrada();
+		return this.tieneEntrada;
 	}
 	
 	public int getId() {
