@@ -1,0 +1,18 @@
+package Cuatrovientos.DAM.Psp.EntregaConcurrencia;
+
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class Cine {
+
+	public static void main(String[] args) {
+		Cola cola = new Cola();
+		AtomicInteger numAsientos = new AtomicInteger(200);
+		
+		Taquilla taquilla1 = new Taquilla(1,numAsientos,cola,180000);
+		Taquilla taquilla2 = new Taquilla(2,numAsientos,cola,180000);
+
+		
+		
+	}
+
+}

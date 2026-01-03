@@ -9,7 +9,7 @@ public class Cola {
 	public Cola () {
 	}
 	
-	public int tamañoCola() {
+	public int getTamañoColaActual() {
 		return clientes.size();
 	}
 	
@@ -31,8 +31,5 @@ public class Cola {
         clientes.remove(0);
         return devolver;
 	}
-	
-	public void sacarEstadisticas() {
-		
-	}
+
 }
