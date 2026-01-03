@@ -11,10 +11,23 @@ public class GestorColas {
 		this.numeroColas = numeroColas;
 	}
 	
+	public int getNumeroColas() {
+		return colas.size();
+	}
+	
 	public void crearColas() {
 		for (int i = 0;i<numeroColas;i++) {
 			colas.add(new Cola());
 		}
+	}
+	
+	
+	public int getTotalPersonasEnCola() {
+		int total = 0;
+		for (Cola c : colas ){
+			total += c.getTamañoColaActual();
+		}
+		return total;
 	}
 	
 	public synchronized void anyadirClienteACola(Cliente c,int numCola) {
@@ -22,8 +35,8 @@ public class GestorColas {
 		boolean metido = false;
 		
 		while (!metido) {
-			if (!colas.get(numCola - 1).getColaLlena()) {
-				colas.get(numCola - 1).anyadirACola(c);
+			if (!colas.get(numCola).getColaLlena()) {
+				colas.get(numCola).anyadirACola(c);
 				notifyAll(); 
 		        return;
 			} else {
@@ -56,7 +69,7 @@ public class GestorColas {
 		Cliente cliente = null;
 		
 		while (cliente == null) {
-			cliente = colas.get(numCola - 1).sacarPrimeroEnCola();
+			cliente = colas.get(numCola).sacarPrimeroEnCola();
 			if (cliente == null) {
 				for (Cola c : colas) {
 					cliente = c.sacarPrimeroEnCola();

@@ -42,7 +42,8 @@ public class GeneradorCliente implements Runnable {
         
 		for (int i = 0;i<numeroDeNuevosClientes;i++) {
 			Cliente cliente = new Cliente(idCliente);
-			gestorColas.anyadirClienteACola(cliente, numeroDeNuevosClientes);
+			int colaRandom = ThreadLocalRandom.current().nextInt(0, gestorColas.getNumeroColas());
+			gestorColas.anyadirClienteACola(cliente,colaRandom);
 			idCliente++;
 		}
 	}

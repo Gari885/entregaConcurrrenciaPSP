@@ -4,39 +4,36 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Cola {
-	private List<Cliente> clientes = new ArrayList<Cliente>();
-	private boolean colaLlena = false;
+    // Inicializamos la lista directamente
+    private List<Cliente> clientes = new ArrayList<Cliente>();
+    private final int CAPACIDAD_MAXIMA = 10; // Definimos el límite aquí
 	
-	public Cola () {
-	}
+    public Cola() {
+    }
 	
-	public int getTamañoColaActual() {
-		return clientes.size();
-	}
+    public int getTamañoColaActual() {
+        return clientes.size();
+    }
 	
-	public boolean getColaLlena() {
-		return colaLlena;
-	}
+    // CORREGIDO: Calculamos dinámicamente si está llena
+    public boolean getColaLlena() {
+        return clientes.size() >= CAPACIDAD_MAXIMA;
+    }
 	
-	public synchronized void anyadirACola(Cliente c) {
-		if (clientes.size() < 10) {
-			clientes.add(c);
-			notifyAll();
-		}
-	}
+    // CORREGIDO: Quitamos notifyAll() y comprobaciones extrañas
+    // El Gestor ya ha comprobado si cabía antes de llamar a este método
+    public void anyadirACola(Cliente c) {
+        clientes.add(c);
+    }
 	
-	public synchronized Cliente sacarPrimeroEnCola() {
-		while (clientes.isEmpty()) { 
-            try {
-                wait();
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
+    // CORREGIDO: Quitamos el wait(). Si está vacía devolvemos null.
+    // El Gestor es quien decidirá si dormir o buscar en otra cola.
+    public Cliente sacarPrimeroEnCola() {
+        if (!clientes.isEmpty()) { 
+            Cliente devolver = clientes.get(0);
+            clientes.remove(0);
+            return devolver;
         } 
-        
-        Cliente devolver = clientes.get(0);
-        clientes.remove(0);
-        return devolver;
-	}
-
+        return null; // Si está vacía devolvemos null
+    }
 }

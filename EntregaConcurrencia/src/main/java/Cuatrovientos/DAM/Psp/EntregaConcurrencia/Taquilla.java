@@ -8,7 +8,7 @@ public class Taquilla implements Runnable {
 	private int id;
 	private AtomicInteger tickesDisponibles;
 	
-	private Cola colaClientes;
+	private GestorColas gestorColas;
 
 	
 	private static long TIEMPO_MIN_VENTA = 2000;
@@ -18,10 +18,10 @@ public class Taquilla implements Runnable {
 	private int entradasVendidas = 0;
 	
 	
-	public Taquilla(int id, AtomicInteger ticketsDisponibles, Cola c, long tiempoDuracionSimulacion) {
+	public Taquilla(GestorColas gestorColas,int id, AtomicInteger ticketsDisponibles, long tiempoDuracionSimulacion) {
 		this.id = id;
 		this.tickesDisponibles = ticketsDisponibles;
-		colaClientes = c;
+		this.gestorColas = gestorColas;
 		tiempoCierre = System.currentTimeMillis() + tiempoDuracionSimulacion;
 	}
 	
@@ -31,7 +31,10 @@ public class Taquilla implements Runnable {
 	public void run() {
 		while(tickesDisponibles.get() > 0 && System.currentTimeMillis() < tiempoCierre) {
 			
-			Cliente cliente = colaClientes.sacarPrimeroEnCola();
+			int colaRandom = ThreadLocalRandom.current().nextInt(0, gestorColas.getNumeroColas());
+				
+			
+			Cliente cliente = gestorColas.recojerClienteDeCola(colaRandom);
 			
 			if (cliente != null) {
 				int entradaActual = tickesDisponibles.decrementAndGet();

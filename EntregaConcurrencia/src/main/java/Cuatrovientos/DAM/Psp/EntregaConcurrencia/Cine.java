@@ -1,5 +1,7 @@
 package Cuatrovientos.DAM.Psp.EntregaConcurrencia;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class Cine {
@@ -8,7 +10,10 @@ public class Cine {
 		
 		final int ASIENTOS_TOTALES = 200;
 		AtomicInteger entradasDisponibles = new AtomicInteger(ASIENTOS_TOTALES);
-		Cola colaCompartida = new Cola();
+
+		GestorColas gestorColas = new GestorColas(4);
+		gestorColas.crearColas();
+
 
 		long tiempoSimulacion = 180000;
 		
@@ -16,11 +21,11 @@ public class Cine {
         System.out.println("Asientos disponibles: " + ASIENTOS_TOTALES);
         
        
-        GeneradorCliente generadorRunnable = new GeneradorCliente(colaCompartida, 3000, 10, 15);
+        GeneradorCliente generadorRunnable = new GeneradorCliente(gestorColas, 3000, 10, 15);
         Thread hiloGenerador = new Thread(generadorRunnable);
 
-        Taquilla t1Runnable = new Taquilla(1, entradasDisponibles, colaCompartida, tiempoSimulacion);
-        Taquilla t2Runnable = new Taquilla(2, entradasDisponibles, colaCompartida, tiempoSimulacion);
+        Taquilla t1Runnable = new Taquilla(gestorColas, 1, entradasDisponibles, tiempoSimulacion);
+        Taquilla t2Runnable = new Taquilla(gestorColas, 2, entradasDisponibles, tiempoSimulacion);
         
         Thread hiloTaquilla1 = new Thread(t1Runnable);
         Thread hiloTaquilla2 = new Thread(t2Runnable);
@@ -43,7 +48,7 @@ public class Cine {
         int ventasT1 = t1Runnable.getEntradasVendidas();
         int ventasT2 = t2Runnable.getEntradasVendidas();
         int ventasTotales = ventasT1 + ventasT2;
-        int genteSinEntrada = colaCompartida.getTamañoColaActual();
+        int genteSinEntrada = gestorColas.getNumeroColas();
         
         System.out.println("\n--- ESTADÍSTICAS FINALES ---");
         System.out.println("Entradas vendidas Taquilla 1: " + ventasT1);
