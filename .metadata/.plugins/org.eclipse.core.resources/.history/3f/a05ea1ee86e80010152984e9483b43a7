@@ -1,0 +1,6 @@
+package Cuatrovientos.DAM.Psp.EntregaConcurrencia;
+
+public class Cine {
+	private String asientos;
+	
+}

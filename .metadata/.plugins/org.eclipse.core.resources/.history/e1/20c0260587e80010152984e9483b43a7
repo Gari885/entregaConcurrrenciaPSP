@@ -1,0 +1,8 @@
+package Cuatrovientos.DAM.Psp.EntregaConcurrencia;
+
+public class Taquilla {
+
+	private static long tiempoMinimoVenderEntrada = 20000;
+	private static long tiempoMaximoVenderEntrada = 30000;
+
+}
