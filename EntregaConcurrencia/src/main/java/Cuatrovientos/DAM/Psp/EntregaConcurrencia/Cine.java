@@ -10,7 +10,7 @@ public class Cine {
 		AtomicInteger entradasDisponibles = new AtomicInteger(ASIENTOS_TOTALES);
 		Cola colaCompartida = new Cola();
 
-		long tiempoSimulacion = 1800000;
+		long tiempoSimulacion = 180000;
 		
 		System.out.println("--- INICIO DE LA SIMULACIÓN DE CINE ANTIGUO ---");
         System.out.println("Asientos disponibles: " + ASIENTOS_TOTALES);

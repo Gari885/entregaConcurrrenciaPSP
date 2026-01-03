@@ -11,8 +11,8 @@ public class Taquilla implements Runnable {
 	private Cola colaClientes;
 
 	
-	private static long TIEMPO_MIN_VENTA = 20000;
-	private static long TIEMPO_MAX_VENTA = 30000;
+	private static long TIEMPO_MIN_VENTA = 2000;
+	private static long TIEMPO_MAX_VENTA = 3000;
 	private long tiempoCierre;
 
 	private int entradasVendidas = 0;
