@@ -5,6 +5,7 @@ import java.util.List;
 
 public class Cola {
 	private List<Cliente> clientes = new ArrayList<Cliente>();
+	private boolean colaLlena = false;
 	
 	public Cola () {
 	}
@@ -13,9 +14,15 @@ public class Cola {
 		return clientes.size();
 	}
 	
+	public boolean getColaLlena() {
+		return colaLlena;
+	}
+	
 	public synchronized void anyadirACola(Cliente c) {
-		clientes.add(c);
-		notifyAll();
+		if (clientes.size() < 10) {
+			clientes.add(c);
+			notifyAll();
+		}
 	}
 	
 	public synchronized Cliente sacarPrimeroEnCola() {

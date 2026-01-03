@@ -4,7 +4,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class GeneradorCliente implements Runnable {
 
-	private Cola colaClientes;
+	private GestorColas gestorColas;
 	private volatile boolean peliculaEmpezada = false; 
     
     private long tiempoEspera;
@@ -12,8 +12,8 @@ public class GeneradorCliente implements Runnable {
     private int maxClientes;
 	private int idCliente = 1;
 
-	public GeneradorCliente(Cola cola, long tiempoEspera, int min, int max) {
-        this.colaClientes = cola;
+	public GeneradorCliente(GestorColas gestorColas, long tiempoEspera, int min, int max) {
+        this.gestorColas = gestorColas;
         this.tiempoEspera = tiempoEspera;
         this.minClientes = min;
         this.maxClientes = max;
@@ -41,7 +41,8 @@ public class GeneradorCliente implements Runnable {
         System.out.println("--- LLEGAN " + numeroDeNuevosClientes + " CLIENTES NUEVOS ---");
         
 		for (int i = 0;i<numeroDeNuevosClientes;i++) {
-			colaClientes.anyadirACola(new Cliente(idCliente));
+			Cliente cliente = new Cliente(idCliente);
+			gestorColas.anyadirClienteACola(cliente, numeroDeNuevosClientes);
 			idCliente++;
 		}
 	}

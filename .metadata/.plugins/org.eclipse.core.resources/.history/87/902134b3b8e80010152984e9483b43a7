@@ -1,0 +1,33 @@
+package Cuatrovientos.DAM.Psp.EntregaConcurrencia;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class GestorColas {
+	private int numeroColas;
+	private List<Cola> colas = new ArrayList<Cola>();
+	
+	public GestorColas(int numeroColas) {
+		this.numeroColas = numeroColas;
+	}
+	
+	public void crearColas() {
+		for (int i = 0;i<numeroColas;i++) {
+			colas.add(new Cola());
+		}
+	}
+	
+	public void anyadirClienteACola(Cliente c,int numCola) {
+		for (Cola cola : colas) {
+			if (!cola.getColaLlena()) {
+				
+			}
+		}
+		colas.get(numCola).anyadirACola(c);;
+
+	}
+	
+	public void recojerClienteDeCola(int numCola) {
+		colas.get(numCola).sacarPrimeroEnCola();
+	}
+}
