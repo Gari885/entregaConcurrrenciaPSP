@@ -13,7 +13,8 @@ public class Taquilla implements Runnable {
 	
 	private static long TIEMPO_MIN_VENTA = 2000;
 	private static long TIEMPO_MAX_VENTA = 3000;
-	private long tiempoCierre;
+	private static final int TICKETS_MINIMOS = 0;
+	private final long tiempoCierre;
 
 	private int entradasVendidas = 0;
 	
@@ -29,7 +30,7 @@ public class Taquilla implements Runnable {
 	
 	@Override
 	public void run() {
-		while(tickesDisponibles.get() > 0 && System.currentTimeMillis() < tiempoCierre) {
+		while(tickesDisponibles.get() > TICKETS_MINIMOS && System.currentTimeMillis() < tiempoCierre) {
 			
 			int colaRandom = ThreadLocalRandom.current().nextInt(0, gestorColas.getNumeroColas());
 				

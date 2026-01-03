@@ -1,0 +1,48 @@
+package Cuatrovientos.DAM.Psp.EntregaConcurrencia;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Cola {
+    
+    // 1. CAMBIO: La lista nunca va a ser sustituida por otra lista nueva.
+    // Solo modificamos su contenido, así que la referencia debe ser final.
+    private final List<Cliente> clientes = new ArrayList<>();
+    
+    // 2. CAMBIO: "Blank Final".
+    // Como te lo pasan por constructor y NUNCA cambia durante la simulación,
+    // debe ser final. Es una propiedad fija de esta cola.
+    private final int capacidadMaxima; 
+    
+    // ESTO ESTÁ PERFECTO: Es una constante universal (siempre es 0), 
+    // así que static final es lo correcto.
+    private static final int PRIMER_CLIENTE = 0;
+	
+    public Cola(int capacidadMaxima) {
+    	this.capacidadMaxima = capacidadMaxima;
+    }
+	
+    public int getTamañoColaActual() {
+        return clientes.size();
+    }
+	
+    public boolean getColaLlena() {
+        return clientes.size() >= capacidadMaxima;
+    }
+	
+    public void anyadirACola(Cliente c) {
+        // Nota: Confiamos en que el Gestor ya ha mirado si cabe.
+        clientes.add(c);
+    }
+	
+    public Cliente sacarPrimeroEnCola() {
+        if (!clientes.isEmpty()) { 
+            // 3. CAMBIO (Estético): Ya que creaste la constante, ¡úsala en ambos sitios!
+            // Antes tenías clientes.remove(0);
+            Cliente devolver = clientes.get(PRIMER_CLIENTE);
+            clientes.remove(PRIMER_CLIENTE); 
+            return devolver;
+        } 
+        return null; 
+    }
+}

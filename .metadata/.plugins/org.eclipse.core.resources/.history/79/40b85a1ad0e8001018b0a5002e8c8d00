@@ -1,0 +1,34 @@
+package Cuatrovientos.DAM.Psp.EntregaConcurrencia;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Cola {
+    private List<Cliente> clientes = new ArrayList<Cliente>();
+    private final int CAPACIDAD_MAXIMA = 10; 
+    private static final int PRIMER_CLIENTE = 0;
+	
+    public Cola() {
+    }
+	
+    public int getTamañoColaActual() {
+        return clientes.size();
+    }
+	
+    public boolean getColaLlena() {
+        return clientes.size() >= CAPACIDAD_MAXIMA;
+    }
+	
+    public void anyadirACola(Cliente c) {
+        clientes.add(c);
+    }
+	
+    public Cliente sacarPrimeroEnCola() {
+        if (!clientes.isEmpty()) { 
+            Cliente devolver = clientes.get(PRIMER_CLIENTE);
+            clientes.remove(0);
+            return devolver;
+        } 
+        return null; 
+    }
+}

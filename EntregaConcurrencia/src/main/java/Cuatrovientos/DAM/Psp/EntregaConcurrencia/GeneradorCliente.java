@@ -7,9 +7,10 @@ public class GeneradorCliente implements Runnable {
 	private GestorColas gestorColas;
 	private volatile boolean peliculaEmpezada = false; 
     
-    private long tiempoEspera;
-    private int minClientes;
-    private int maxClientes;
+	private final long tiempoEspera;
+    private final int minClientes;
+    private final int maxClientes;
+	private final int numeroColas;
 	private int idCliente = 1;
 
 	public GeneradorCliente(GestorColas gestorColas, long tiempoEspera, int min, int max) {
@@ -17,6 +18,7 @@ public class GeneradorCliente implements Runnable {
         this.tiempoEspera = tiempoEspera;
         this.minClientes = min;
         this.maxClientes = max;
+        numeroColas = gestorColas.getNumeroColas();
     }
 	
 	
@@ -27,7 +29,6 @@ public class GeneradorCliente implements Runnable {
             try {
                 Thread.sleep(tiempoEspera);
             } catch (InterruptedException e) {
-                // Si me interrumpen mientras duermo, salgo del bucle
                 Thread.currentThread().interrupt(); 
                 System.out.println("Generador interrumpido");
             }
@@ -42,7 +43,7 @@ public class GeneradorCliente implements Runnable {
         
 		for (int i = 0;i<numeroDeNuevosClientes;i++) {
 			Cliente cliente = new Cliente(idCliente);
-			int colaRandom = ThreadLocalRandom.current().nextInt(0, gestorColas.getNumeroColas());
+			int colaRandom = ThreadLocalRandom.current().nextInt(0, numeroColas);
 			gestorColas.anyadirClienteACola(cliente,colaRandom);
 			idCliente++;
 		}

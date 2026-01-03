@@ -4,11 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GestorColas {
-	private int numeroColas;
-	private List<Cola> colas = new ArrayList<Cola>();
+	private final int numeroColas;
+	private final int personasMaxCola;
+	private final List<Cola> colas = new ArrayList<Cola>();
 	
-	public GestorColas(int numeroColas) {
+	public GestorColas(int numeroColas, int personasMaxCola) {
 		this.numeroColas = numeroColas;
+		this.personasMaxCola = personasMaxCola;
 	}
 	
 	public int getNumeroColas() {
@@ -17,12 +19,12 @@ public class GestorColas {
 	
 	public void crearColas() {
 		for (int i = 0;i<numeroColas;i++) {
-			colas.add(new Cola());
+			colas.add(new Cola(personasMaxCola));
 		}
 	}
 	
 	
-	public int getTotalPersonasEnCola() {
+	public int calcularGenteRestante() {
 		int total = 0;
 		for (Cola c : colas ){
 			total += c.getTamañoColaActual();
